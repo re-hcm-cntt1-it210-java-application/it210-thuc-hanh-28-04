@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách nhân viên</title>
+</head>
+<body>
+
+<h2>Danh sách nhân viên</h2>
+
+<form method="get" th:action="@{/employees}">
+    <input type="text" name="keyword" placeholder="Tìm kiếm..."
+           th:value="${keyword}">
+    <button type="submit">Search</button>
+</form>
+
+<a th:href="@{/employees/create}">+ Thêm mới</a>
+
+<table border="1">
+    <tr>
+        <th>STT</th>
+        <th>Họ tên</th>
+        <th>Chức vụ</th>
+        <th>Lương</th>
+        <th>Ngày vào</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(employees)}">
+        <td colspan="7">Chưa có nhân viên nào</td>
+    </tr>
+
+    <tr th:each="e, i : ${employees}">
+        <td th:text="${i.index + 1}"></td>
+        <td th:text="${e.fullName}"></td>
+        <td th:text="${e.position}"></td>
+        <td th:text="${e.salary + ' triệu'}"></td>
+        <td th:text="${e.hireDate}"></td>
+        <td th:text="${e.email}"></td>
+        <td>
+            <a th:href="@{'/employees/edit/' + ${e.id}}">Sửa</a>
+            <a th:href="@{'/employees/delete/' + ${e.id}}"
+               onclick="return confirm('Xóa chắc chưa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

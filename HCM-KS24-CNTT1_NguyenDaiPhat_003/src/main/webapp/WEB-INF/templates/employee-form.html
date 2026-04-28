@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form nhân viên</title>
+</head>
+<body>
+
+<h2 th:text="${employee.id == null ? 'Thêm mới' : 'Cập nhật'}"></h2>
+
+<form th:action="${employee.id == null} ? '/employees/save' : '/employees/update'"
+      th:object="${employee}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    Họ tên:
+    <input type="text" th:field="*{fullName}"/>
+    <span style="color:red" th:errors="*{fullName}"></span>
+    <br>
+
+    Chức vụ:
+    <select th:field="*{position}">
+        <option value="">--Chọn--</option>
+        <option value="Trưởng phòng">Trưởng phòng</option>
+        <option value="Nhân viên">Nhân viên</option>
+        <option value="Thực tập sinh">Thực tập sinh</option>
+    </select>
+    <span style="color:red" th:errors="*{position}"></span>
+    <br>
+
+    Lương:
+    <input type="number" th:field="*{salary}"/>
+    <span style="color:red" th:errors="*{salary}"></span>
+    <br>
+
+    Ngày vào:
+    <input type="date" th:field="*{hireDate}"/>
+    <span style="color:red" th:errors="*{hireDate}"></span>
+    <br>
+
+    Email:
+    <input type="text" th:field="*{email}"/>
+    <span style="color:red" th:errors="*{email}"></span>
+    <br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<a th:href="@{/employees}">Quay lại</a>
+
+</body>
+</html>
